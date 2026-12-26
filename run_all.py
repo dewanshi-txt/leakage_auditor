@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 from common.series import make_series
-from pairs.decomposition.settings import STEP, train_end
+from common.settings import STEP, train_end
 from probes.future_change import future_change_probe
 
 ROOT = Path(__file__).parent

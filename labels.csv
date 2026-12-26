@@ -2,3 +2,6 @@ script,leak_type,expected,reason
 pairs.decomposition.clean,decomposition,no leak found,VMD runs on each past window separately
 pairs.decomposition.leaky,decomposition,leak,VMD runs on the whole series before windows are cut
 pairs.decomposition.leaky_split_first,decomposition,leak,VMD runs on the whole test period at once
+pairs.scaling.clean,scaling,no leak found,Scaler is fitted on training rows only
+pairs.scaling.leaky,scaling,leak,Scaler is fitted on all rows
+pairs.scaling.leaky_refit_on_test,scaling,leak,A second scaler is fitted on the whole test period

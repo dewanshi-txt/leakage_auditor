@@ -1,7 +1,8 @@
 """LEAKY: decompose the whole series first, then cut out windows."""
 import numpy as np
 
-from pairs.decomposition.settings import WINDOW, decompose, forecast_times
+from common.settings import WINDOW, forecast_times
+from pairs.decomposition.settings import decompose
 
 
 def build_features(series):

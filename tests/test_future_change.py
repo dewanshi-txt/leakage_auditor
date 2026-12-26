@@ -2,8 +2,9 @@ import numpy as np
 import pytest
 
 from common.series import make_series
+from common.settings import train_end
 from pairs.decomposition import leaky_split_first
-from pairs.decomposition.settings import train_end
+from pairs.scaling import leaky_refit_on_test
 from probes.future_change import change_future, future_change_probe
 from run_all import audit, load_labels
 
@@ -36,11 +37,12 @@ def test_dry_run_clean_scaler():
     assert future_change_probe(clean, TINY, [4]).verdict == "no leak found"
 
 
-def test_half_fix_is_missed_with_only_one_cut():
+@pytest.mark.parametrize("half_fix", [leaky_split_first, leaky_refit_on_test], ids=["vmd", "scaler"])
+def test_half_fix_is_missed_with_only_one_cut(half_fix):
     """Why we use several cuts: at the split itself, the half-fix looks clean."""
     series = make_series()
     split = train_end(len(series))
-    result = future_change_probe(leaky_split_first.build_features, series, [split])
+    result = future_change_probe(half_fix.build_features, series, [split])
     assert result.verdict == "no leak found"
 
 

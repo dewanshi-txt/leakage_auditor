@@ -5,7 +5,8 @@ part is decomposed in one go, so an early test window still sees later test valu
 """
 import numpy as np
 
-from pairs.decomposition.settings import WINDOW, decompose, forecast_times, train_end
+from common.settings import WINDOW, forecast_times, train_end
+from pairs.decomposition.settings import decompose
 
 
 def build_features(series):

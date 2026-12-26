@@ -2,7 +2,7 @@
 
 A tool in progress that will read a time-series ML paper and its code, and flag possible data leakage with evidence.
 
-**Status:** Phase 1 of 6. One leak type (decomposition) works end to end on small synthetic examples. It does not read papers or repositories yet.
+**Status:** Phase 1 of 6. Two leak types (decomposition and scaling) work end to end on small synthetic examples. It does not read papers or repositories yet.
 
 ## The idea
 Change only the *future* values of a series and rebuild the features. If features from the *past* move, the pipeline used information it could not have had.
@@ -25,7 +25,7 @@ python -m pytest
 
 ## Phase 1 progress
 - [x] Decomposition before the split
-- [ ] Scaler, imputer or feature selection fitted on all data
+- [x] Scaler fitted on all data
 - [ ] Random split on time-ordered data
 - [ ] Windows built before the split
 - [ ] Future values used as features
