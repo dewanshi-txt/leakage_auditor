@@ -17,9 +17,8 @@ def load_labels():
 
 
 def pick_cuts(n):
-    """One cut at the start of the test period and two inside it."""
-    start = train_end(n)
-    return [start, start + 5 * STEP, start + 10 * STEP]
+    """Every forecast time in the test period, except the last (nothing comes after it)."""
+    return list(range(train_end(n), n, STEP))
 
 
 def audit(script, seed=0):

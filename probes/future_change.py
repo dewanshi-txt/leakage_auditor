@@ -18,9 +18,9 @@ class Result:
     worst_cut: int      # the cut where that happened
 
 
-def change_future(series, cut, seed=0):
+def change_future(series, cut):
     """Copy the series and add noise from position `cut` onwards. The past is untouched."""
-    rng = np.random.default_rng(seed)
+    rng = np.random.default_rng(cut)   # different noise at each cut, same on every run
     changed = series.copy()
     changed[cut:] += rng.normal(0, 2 * series.std(), len(series) - cut)
     return changed

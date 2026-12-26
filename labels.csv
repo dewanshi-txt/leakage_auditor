@@ -5,3 +5,9 @@ pairs.decomposition.leaky_split_first,decomposition,leak,VMD runs on the whole t
 pairs.scaling.clean,scaling,no leak found,Scaler is fitted on training rows only
 pairs.scaling.leaky,scaling,leak,Scaler is fitted on all rows
 pairs.scaling.leaky_refit_on_test,scaling,leak,A second scaler is fitted on the whole test period
+pairs.future_values.rolling_clean,future_values,no leak found,Average uses past hours only
+pairs.future_values.rolling_leaky,future_values,leak,Centred average looks 2 hours ahead
+pairs.future_values.shift_clean,future_values,no leak found,Each row holds the previous hour
+pairs.future_values.shift_leaky,future_values,leak,Each row holds the next hour
+pairs.future_values.fill_clean,future_values,no leak found,Gaps are filled with the last known value
+pairs.future_values.fill_leaky,future_values,leak,Gaps are filled with a later value
