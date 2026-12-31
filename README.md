@@ -2,10 +2,12 @@
 
 A tool in progress that will read a time-series ML paper and its code, and flag possible data leakage with evidence.
 
-**Status:** Phase 1 of 6. Three leak types (decomposition, scaling and future values) work end to end on small synthetic examples. It does not read papers or repositories yet.
+**Status:** Phase 1 of 6. Four leak types (decomposition, scaling, future values and random split) work end to end on small synthetic examples. It does not read papers or repositories yet.
 
 ## The idea
-Change only the *future* values of a series and rebuild the features. If features from the *past* move, the pipeline used information it could not have had.
+**Probe 1, change the future.** Change only the *future* values of a series and rebuild the features. If features from the *past* move, the pipeline used information it could not have had.
+
+**Probe 2, compare timestamps.** List the hours each training sample touches. If any fall in the test period, the split leaks.
 
 ## Run it
 ```bash
@@ -26,11 +28,11 @@ python -m pytest
 ## Phase 1 progress
 - [x] Decomposition before the split
 - [x] Scaler fitted on all data
-- [ ] Random split on time-ordered data
+- [x] Random split on time-ordered data
 - [ ] Windows built before the split
 - [x] Future values used as features
 - [ ] Test set used for tuning
 
 ## Limits
 - The examples are small and hand-made. Passing them shows that the probe works, not how accurate it is on real papers.
-- "No leak found" means this probe found nothing at the cuts it tried. It is not proof that a pipeline is clean.
+- "No leak found" means the probe for that script found nothing. It is not proof that a pipeline is clean.

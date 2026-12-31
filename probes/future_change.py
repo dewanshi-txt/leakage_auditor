@@ -17,6 +17,10 @@ class Result:
     change_pct: float   # biggest movement of past features, as % of their spread
     worst_cut: int      # the cut where that happened
 
+    @property
+    def evidence(self):
+        return f"past features moved {self.change_pct:.1f}%"
+
 
 def change_future(series, cut):
     """Copy the series and add noise from position `cut` onwards. The past is untouched."""

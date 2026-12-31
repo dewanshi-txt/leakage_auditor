@@ -11,3 +11,6 @@ pairs.future_values.shift_clean,future_values,no leak found,Each row holds the p
 pairs.future_values.shift_leaky,future_values,leak,Each row holds the next hour
 pairs.future_values.fill_clean,future_values,no leak found,Gaps are filled with the last known value
 pairs.future_values.fill_leaky,future_values,leak,Gaps are filled with a later value
+pairs.random_split.clean,random_split,no leak found,Training samples all end before the test period
+pairs.random_split.leaky,random_split,leak,Samples are shuffled before the split
+pairs.random_split.leaky_middle_fold,random_split,leak,Training includes samples from after the test fold

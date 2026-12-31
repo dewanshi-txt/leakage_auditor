@@ -2,6 +2,7 @@
 import numpy as np
 
 WINDOW = 168        # each sample looks back 7 days (hourly data)
+HORIZON = 24        # each sample predicts the next 24 hours
 STEP = 24           # one forecast per day
 TRAIN_FRAC = 0.7    # first 70% of the series is training data
 
