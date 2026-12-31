@@ -1,4 +1,5 @@
 numpy
 pandas
 vmdpy
+scikit-learn
 pytest

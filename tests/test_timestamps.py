@@ -1,4 +1,8 @@
+import numpy as np
+from sklearn.model_selection import TimeSeriesSplit
+
 from common.series import make_series
+from common.settings import HORIZON
 from pairs.future_values.settings import cut_windows
 from probes.future_change import future_change_probe
 from probes.timestamps import hours_used, target_hours, timestamps_probe
@@ -31,3 +35,18 @@ def test_probe_1_cannot_see_a_random_split():
     series = make_series()
     result = future_change_probe(cut_windows, series, pick_cuts(len(series)))
     assert result.verdict == "no leak found"
+
+
+def test_dry_run_830():
+    """Training sample at hour 830, test period from hour 840."""
+    target = target_hours(830)
+    assert (min(target), max(target)) == (830, 853)
+    assert len([hour for hour in target if hour >= 840]) == 14
+
+
+def test_smallest_safe_gap():
+    """TimeSeriesSplit(gap=HORIZON - 1) is exactly enough, and one less is not."""
+    hours = np.arange(1000).reshape(-1, 1)      # one sample per hour
+    for gap, expected in [(HORIZON - 1, "no leak found"), (HORIZON - 2, "leak")]:
+        train, test = list(TimeSeriesSplit(n_splits=3, gap=gap).split(hours))[-1]
+        assert timestamps_probe(train, test).verdict == expected

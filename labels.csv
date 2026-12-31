@@ -14,3 +14,6 @@ pairs.future_values.fill_leaky,future_values,leak,Gaps are filled with a later v
 pairs.random_split.clean,random_split,no leak found,Training samples all end before the test period
 pairs.random_split.leaky,random_split,leak,Samples are shuffled before the split
 pairs.random_split.leaky_middle_fold,random_split,leak,Training includes samples from after the test fold
+pairs.window_split.clean,window_split,no leak found,Training samples that cross the split are dropped
+pairs.window_split.leaky,window_split,leak,The last training targets run into the test period
+pairs.window_split.leaky_short_gap,window_split,leak,The gap is 12 hours but the target is 24
